@@ -135,10 +135,11 @@ CAST(AVG((trip_distance * 3600.0) /
 **4.Diversify revenue**. With street-hail volume down almost 90%, fleets could look at corporate courier contracts, medical transport or e-hail integration.
 
 ## 📉 Limitations
-- Average fare per trip is not revenue per hour. Early-morning hours have fewer trips (for example, 8,786 trips at 5 AM in 2020), so the premium may not hold at scale.
-- The cash premium was not compared against trip distance, so the cause is unknown.
-- The 2018 rise in zero-passenger trips could be a meter or logging issue, but the data does not confirm the cause.
-- The 89.7% decline covers traditional green taxi trips after removing the rideshare records. It reflects both pandemic lockdowns and competition, and the two effects were not separated.
+> [!NOTE]
+> - Average fare per trip is not revenue per hour. Early-morning hours have fewer trips (for example, 8,786 trips at 5 AM in 2020), so the premium may not hold at scale.
+> - The cash premium was not compared against trip distance, so the cause is unknown.
+> - The 2018 rise in zero-passenger trips could be a meter or logging issue, but the data does not confirm the cause.
+> - The 89.7% decline covers traditional green taxi trips after removing the rideshare records. It reflects both pandemic lockdowns and competition, and the two effects were not separated.
 
 ## 📂 Repository Structure
 ```text
