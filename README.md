@@ -24,16 +24,6 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 
 **Full queries:** [SQL_Queries/03_business_logic.sql](SQL_Queries/03_business_logic.sql)
 
-## 📂 Repository Structure
-```text
-├── DATA_DICTIONARY.md         # Detailed breakdown of business codes & metadata rules
-├── SQL_Queries/
-│   ├── 01_Data_Audit.sql      # Diagnostic scripts for missing parameter tracking
-│   ├── 02_Table_Cleaning.sql  # SELECT INTO segregation and isolation pipeline scripts
-│   └── 03_Business_Logic.sql  # 10 advanced business questions solved with analytic SQL
-└── README.md                  # Comprehensive project portfolio documentation
-```
-
 ## Phase 1: Data audit and cleaning
 The audit found that **414,107 rows (2019)** and **528,092 rows (2020)** had NULLs across ```VendorID```, ```passenger_count```, ```RatecodeID``` and ```payment_type```.
 
@@ -72,7 +62,7 @@ Hours were ranked per year with ```DENSE_RANK() OVER (PARTITION BY Data_Year ORD
 | 3     | 2019     | 6 AM, $21.80                | 5 AM, $20.33 | 7 AM, $18.28 |
 | 4     | 2020     | 5 AM, $21.17                | 6 AM, $20.98 | 4 AM, $17.06 |
 
-**Insight:** ``5:00 AM and 6:00 AM consistently ranked as the most profitable hours per trip across all four years, capturing high-fare long-distance airport runs and early worker commutes before morning gridlock sets in```.
+**Insight:** **5:00 AM and 6:00 AM** consistently ranked as the most profitable hours per trip across all four years, capturing high-fare long-distance airport runs and early worker commutes before morning gridlock sets in.
 
 ### 2. Cash vs card
 **Objective:** Profile total revenue generation across distinct consumer payment categories.
@@ -84,8 +74,9 @@ Hours were ranked per year with ```DENSE_RANK() OVER (PARTITION BY Data_Year ORD
 | 2019 | Cash        | 72,347  | $12.16   | $1.20   | $15.01    |
 | 2019 | Credit card | 104,978 | $11.71   | $1.16   | $14.51    |
 
-The same pattern holds in 2018 and 2020.
-**Insight:** ```Contrary to industry assumptions, cash transactions consistently generated a higher average total amount than credit cards across all periods (e.g., 2017: $14.33 cash average vs. $14.01 credit card average). This indicates a strong consumer preference for cash on longer, high-value routes```.
+_The same pattern holds in 2018 and 2020._
+
+**Insight:** Contrary to industry assumptions, cash transactions consistently generated a higher average total amount than credit cards across all periods (e.g., 2017: **$14.33** cash average vs. **$14.01** credit card average). This indicates a strong consumer preference for cash on longer, high-value routes```.
 
 ### 3. Zero-passenger trips
 **Objective:** Audit and catch system hardware faults (trips with 0 passengers that billed a positive fare).
@@ -97,7 +88,7 @@ The same pattern holds in 2018 and 2020.
 | 2019     | 11,627    | $148,705.80   | $177,698.56           |
 | 2020     | 3,166     | $37,694.58    | $44,052.83            |
 
-**Insight:** ```Uncovered a massive system hardware or logging software bug in 2018, where zero-passenger trips exploded from 1,754 (2017) to 12,278 (2018), capturing $189,969.83 in unverified revenue```.
+**Insight:** Uncovered a massive system hardware or logging software bug in **2018**, where zero-passenger trips exploded from **1,754 (2017)** to **12,278 (2018)**, capturing **$189,969.83** in unverified revenue.
 
 ### 4. Congestion
 **Objective:** Profile trip durations and trip distances to map heavy traffic bottlenecks.
@@ -116,7 +107,7 @@ CAST(AVG((trip_distance * 3600.0) /
 | 65              | 33                | 19,662    | 1.05                  | 7.64                |
 | 97              | 25                | 31,483    | 1.01                  | 7.67                |
 
-**Insight:** ```Isolated the worst transit corridor in Brooklyn: Zone 52 to Zone 65 (Red Hook to Downtown Brooklyn), charting a crawling speed of 7.17 MPH across 6,630 trips.```
+**Insight:** Isolated the worst transit corridor in **Brooklyn: Zone 52** to **Zone 65 (Red Hook to Downtown Brooklyn)**, charting a crawling speed of **7.17 MPH** across **6,630 trips**.
 
 ### 5. Yearly trips (after cleaning)
 **Objective:** Measure the multi-year macro trend of traditional green taxi volume over time.
@@ -128,20 +119,36 @@ CAST(AVG((trip_distance * 3600.0) /
 | 2019     | 5,629,584  |
 | 2020     | 1,205,954  |
 
-**Insight:** ```Charted a catastrophic 89.7% drop in volume over 36 months, plunging from 11.74 Million trips (2017) down to 1.21 Million trips (2020). This highlights the combined structural pressure of rideshare expansion and pandemic shutdowns (with April 2020 experiencing a sharp 95.2% volume collapse).
+**Insight:** Charted a catastrophic **89.7%** drop in volume over **36 months**, plunging from **11.74 Million trips (2017)** down to **1.21 Million trips (2020)**. This highlights the combined structural pressure of rideshare expansion and pandemic shutdowns (with April 2020 experiencing a sharp 95.2% volume collapse).
 
 </details>
 
 ---
 
 ## 📈 Strategic Recommendations Developed
-**1. Target High-Yield Hubs:** Fleet distribution should be stationed near regional strongholds like East Harlem North (Zone 74), which logged 1.88M+ rides, focusing on high-frequency neighborhood trips.
+**1. Station vehicles near high-volume hubs** such as East Harlem North (Zone 74), which logged over 1.88M rides.
 
 **2. Early Mobility Incentives:**  Fleet managers should encourage drivers to start shifts early to catch the high-yield 5:00 AM – 6:00 AM window, maximizing morning revenue per hour before traffic peaks.
 
 **3. Dynamic Congestion Routing:** Incorporate velocity maps into fleet tracking software to route drivers around known bottlenecks like the Downtown Brooklyn corridor during rush hours.
 
 **4. Business Diversification:** With traditional street hails down nearly 90%, traditional fleet survival requires a shift toward B2B corporate courier contracts, medical transport logistics, or direct e-hail app integrations.
+
+## 📉 Limitations
+- Average fare per trip is not revenue per hour. Early-morning hours have fewer trips (for example, 8,786 trips at 5 AM in 2020), so the premium may not hold at scale.
+- The cash premium was not compared against trip distance, so the cause is unknown.
+- The 2018 rise in zero-passenger trips could be a meter or logging issue, but the data does not confirm the cause.
+- The 89.7% decline covers traditional green taxi trips after removing the rideshare records. It reflects both pandemic lockdowns and competition, and the two effects were not separated.
+
+## 📂 Repository Structure
+```text
+├── DATA_DICTIONARY.md         # Detailed breakdown of business codes & metadata rules
+├── SQL_Queries/
+│   ├── 01_Data_Audit.sql      # Diagnostic scripts for missing parameter tracking
+│   ├── 02_Table_Cleaning.sql  # SELECT INTO segregation and isolation pipeline scripts
+│   └── 03_Business_Logic.sql  # 10 advanced business questions solved with analytic SQL
+└── README.md                  # Comprehensive project portfolio documentation
+```
 
 ### 👤 Contact & Connections
 - _**Name:**_ _Adaeze Jennifer Onuigbo_
