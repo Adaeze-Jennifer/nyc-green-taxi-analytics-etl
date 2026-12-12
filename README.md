@@ -1,9 +1,7 @@
-# 🚕 NYC Green Taxi Analytics: SQL Case Study (2017–2020)
-
-## 📌 Project Overview
+# 🚕📊 NYC Green Taxi Analytics:SQL Case Study (2017–2020)
 An end-to-end SQL project on four years of NYC Green Taxi data, from auditing the raw tables and isolating corrupted rideshare records to answering 10 business questions on pricing, operations, geography and market decline.
 
-## 💼 Highlights
+## 📌 Highlights
 - **Data integrity:** successfully audited millions of rows and removed 942,199 app-based rideshare records (414,107 in 2019, 528,092 in 2020) that had leaked into the green taxi tables and would have distorted every metric.
 - **Best-paying hours:** trips starting at **5-6 AM** had the highest average total fare in every year (about $21 in 2018-2020).
 - **Traffic bottleneck:** the slowest common route was **Red Hook to Downtown Brooklyn** (Zone 52 to 65) at 7.17 MPH over 6,630 trips.
@@ -13,7 +11,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 - **Database Engine:** Microsoft SQL Server (SSMS)
 - **Advanced SQL Core:** CTEs, Window Functions ```(DENSE_RANK, PERCENTILE_CONT)```, Conditional Aggregations, Joins and ```UNION ALL```.
 
-  ## Business Questions Answered
+  ## ❓Business Questions Answered
 
 |        **Theme**        |                                                                                    **Questions**                                                                                    |
 |:-----------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -23,6 +21,21 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 | **Macro trends**        | How did trip volume change year over year after cleaning? Are the <br>longest trips more likely to use standard or negotiated rates?                                                |                                                                                     |
 
 **Full queries:** [SQL_Queries/03_business_logic.sql](SQL_Queries/03_business_logic.sql)
+
+## 📚Dataset Description
+* **Source:** NYC Taxi and Limousine Commission (TLC) Green Taxi trip records. Add the download link here.
+* **Period:** 2017 to 2020, loaded into SQL Server as one table per year (for example, 2019_taxi_trips).
+* **Granularity:** one row per taxi trip. After cleaning, the four years hold about 27.4 million trips.
+**Key fields used:**
+- **Time:** lpep_pickup_datetime, lpep_dropoff_datetime
+- **Location:** PULocationID, DOLocationID (TLC taxi zones)
+- **Trip:** passenger_count, trip_distance
+- **Money:** fare, tip and total amount
+- **Codes:** VendorID, RatecodeID, payment_type
+  
+_Known data issue: 2019 and 2020 contain rows with NULLs in the code and passenger fields, caused by rideshare records mixed into the data (see Phase 1)._
+
+_Meanings of the codes are in DATA_DICTIONARY.md._
 
 ## Phase 1: Data audit and cleaning
 The audit found that **414,107 rows (2019)** and **528,092 rows (2020)** had NULLs across ```VendorID```, ```passenger_count```, ```RatecodeID``` and ```payment_type```.
@@ -38,7 +51,7 @@ INTO dbo.2019_Taxi_Trips_Cleaned
 FROM dbo.[2019_taxi_trips]
 WHERE VendorID IS NOT NULL; -- Excludes the 414,107 incomplete rideshare entries
 ```
-## Phase 2: Key Analytical findings
+## Phase 2: 📈Key Analytical findings
 |   | **Finding**                          | **Result**                                                                                                               |
 |:-:|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
 | 1 | **Highest-value hours**              | 5-6 AM ranked top 2 in every year. Average fare in 2019: $21.80 at 6 AM, $20.33 at 5 AM.                                 |
@@ -123,9 +136,7 @@ CAST(AVG((trip_distance * 3600.0) /
 
 </details>
 
----
-
-## 📈 Strategic Recommendations Developed
+## 💡Strategic Recommendations Developed
 **1. Station vehicles near high-volume hubs** such as East Harlem North (Zone 74), which logged over 1.88M rides.
 
 **2. Encourage early starts**. The 5-6 AM window pays the highest average fare per trip; maximize morning revenue before traffic peaks.
