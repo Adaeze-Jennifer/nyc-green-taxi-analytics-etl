@@ -11,7 +11,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 
 ## 🛠️ Tech Stack
 - **Database Engine:** Microsoft SQL Server (SSMS)
-- **Advanced SQL Core:** CTEs, Window Functions (DENSE_RANK, PERCENTILE_CONT), Conditional Aggregations, Joins and UNION ALL.
+- **Advanced SQL Core:** CTEs, Window Functions ```(DENSE_RANK, PERCENTILE_CONT)```, Conditional Aggregations, Joins and ```UNION ALL```.
 
   ## Business Questions Answered
 
@@ -22,7 +22,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 | **Geography**           | Which pickup zones are busiest? Which routes have the lowest average speed?                                                                                                         |
 | **Macro trends**        | How did trip volume change year over year after cleaning? Are the <br>longest trips more likely to use standard or negotiated rates?                                                |                                                                                     |
 
-**Full queries:** ```[SQL_Queries/03_business_logic.sql](SQL_Queries/03_business_logic.sql)``` 
+**Full queries:** [SQL_Queries/03_business_logic.sql](SQL_Queries/03_business_logic.sql)
 
 ## 📂 Repository Structure
 ```text
@@ -34,8 +34,8 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 └── README.md                  # Comprehensive project portfolio documentation
 ```
 
-## Phase 1: Data Integrity Audit & Pipeline Engineering
-Before running business diagnostics, a structural data audit was conducted. A critical problem was identified in the 2019 and 2020 data streams: exactly 414,107 rows (2019) and 528,092 rows (2020) were missing values across core operational columns (VendorID, passenger_count, RatecodeID, payment_type).
+## Phase 1: Data audit and cleaning
+The audit found that 414,107 rows (2019) and 528,092 rows (2020) had NULLs across ```VendorID```, ```passenger_count```, ```RatecodeID``` and ```payment_type```.
 
 ### Root Cause Analysis
 Research into NYC TLC regulatory updates revealed that around 2019, the city began integrating raw app-based rideshare data (High-Volume For-Hire Vehicles, like Uber/Lyft) into green taxi schemas. Because these platforms do not use traditional in-cab hardware, traditional telemetry data columns defaulted to NULL.
