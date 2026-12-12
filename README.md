@@ -22,7 +22,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 | **Geography**           | Which pickup zones are busiest? Which routes have the lowest average speed?                                                                                                         |
 | **Macro trends**        | How did trip volume change year over year after cleaning? Are the <br>longest trips more likely to use standard or negotiated rates?                                                |                                                                                     |
 
-**Full queries:** [SQL_Queries/03_business_logic.sql](SQL_Queries/03_business_logic.sql) 
+**Full queries:** ```[SQL_Queries/03_business_logic.sql](SQL_Queries/03_business_logic.sql)``` 
 
 ## 📂 Repository Structure
 ```text
