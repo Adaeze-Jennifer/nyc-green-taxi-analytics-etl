@@ -1,4 +1,4 @@
-# 🚕 NYC Green Taxi Analytics: Multi-Year ETL Pipeline & Market Dynamics Case Study (2017–2020)
+# 🚕 NYC Green Taxi Analytics: SQL Case Study (2017–2020)
 
 ## 📌 Project Overview
 An end-to-end SQL project on four years of NYC Green Taxi data, from auditing the raw tables and isolating corrupted rideshare records to answering 10 business questions on pricing, operations, geography and market decline.
