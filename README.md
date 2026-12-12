@@ -128,11 +128,11 @@ CAST(AVG((trip_distance * 3600.0) /
 ## 📈 Strategic Recommendations Developed
 **1. Station vehicles near high-volume hubs** such as East Harlem North (Zone 74), which logged over 1.88M rides.
 
-**2. Early Mobility Incentives:**  Fleet managers should encourage drivers to start shifts early to catch the high-yield 5:00 AM – 6:00 AM window, maximizing morning revenue per hour before traffic peaks.
+**2. Encourage early starts**. The 5-6 AM window pays the highest average fare per trip; maximize morning revenue before traffic peaks.
 
-**3. Dynamic Congestion Routing:** Incorporate velocity maps into fleet tracking software to route drivers around known bottlenecks like the Downtown Brooklyn corridor during rush hours.
+**3.Route around known bottlenecks** like the Downtown Brooklyn corridor at rush hour by adding speed maps to fleet tracking.
 
-**4. Business Diversification:** With traditional street hails down nearly 90%, traditional fleet survival requires a shift toward B2B corporate courier contracts, medical transport logistics, or direct e-hail app integrations.
+**4.Diversify revenue**. With street-hail volume down almost 90%, fleets could look at corporate courier contracts, medical transport or e-hail integration.
 
 ## 📉 Limitations
 - Average fare per trip is not revenue per hour. Early-morning hours have fewer trips (for example, 8,786 trips at 5 AM in 2020), so the premium may not hold at scale.
