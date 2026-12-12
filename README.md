@@ -45,7 +45,7 @@ WHERE VendorID IS NOT NULL; -- Excludes the 414,107 incomplete rideshare entries
 | 2 | **Cash vs card**                     | Cash trips averaged slightly more than card trips every year (2017: $14.33 vs $14.01).                                   |
 | 3 | **Zero-passenger trips with a fare** | Rose from 1,754 (2017) to 12,278 (2018), worth $189,969.83 in 2018.                                                      |
 | 4 | **Congestion**                       | Worst corridor: Zone 52 to 65 at 7.17 MPH. Several short Downtown Brooklyn routes sit near 7.5 MPH.                      |
-| 5 | **Market contraction**               | 11.74M, 8.81M, 5.63M and 1.21M trips from 2017 to 2020, a drop of 89.7%. April 2020 volume <br>fell 95.2% on April 2019. |
+| 5 | **Market contraction**               | 11.74M, 8.81M, 5.63M and 1.21M trips from 2017 to 2020, a drop of 89.7%. April 2020 volume fell 95.2% on April 2019. |
 
 <details>
   <summary><strong>See the detail behind findings 1-5</strong></summary>
