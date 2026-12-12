@@ -16,7 +16,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
   ## Business Questions Answered
 
 |        **Theme**        |                                                                                    **Questions**                                                                                    |
-|:-----------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|:-----------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 | **Pricing and revenue** | Which hour has the highest average fare? Do short trips <br>get higher tip percentages? How do cash and card revenue compare?                                                       |
 | **Operations**          | How many zero-passenger trips still charged a fare? Do larger<br>groups travel further or pay more? How far did trip volume and <br>revenue fall between April 2019 and April 2020? |
 | **Geography**           | Which pickup zones are busiest? Which routes have the lowest average speed?                                                                                                         |
