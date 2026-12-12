@@ -21,7 +21,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 | **Operations**          | How many zero-passenger trips still charged a fare? Do larger<br>groups travel further or pay more? How far did trip volume and <br>revenue fall between April 2019 and April 2020? |
 | **Geography**           | Which pickup zones are busiest? Which routes have the lowest average speed?                                                                                                         |
 | **Macro trends**        | How did trip volume change year over year after cleaning? Are the <br>longest trips more likely to use standard or negotiated rates?                                                |                                                                                     |
-``` 
+ ``` 
 
 ## 📂 Repository Structure
 ```text
