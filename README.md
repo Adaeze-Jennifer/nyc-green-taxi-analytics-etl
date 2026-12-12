@@ -1,20 +1,26 @@
 # 🚕 NYC Green Taxi Analytics: Multi-Year ETL Pipeline & Market Dynamics Case Study (2017–2020)
 
 ## 📌 Project Overview
-This repository documents an end-to-end data analytics and engineering project executed on the New York City Taxi and Limousine Commission (TLC) Green Taxi dataset spanning four consecutive fiscal years (2017–2020).
+An end-to-end SQL project on four years of NYC Green Taxi data, from auditing the raw tables and isolating corrupted rideshare records to answering 10 business questions on pricing, operations, geography and market decline.
 
-The project covers the full data lifecycle: beginning with a rigorous database schema audit, moving to structural ETL data pipeline engineering to isolate platform anomalies, and culminating in advanced business logic queries to extract high-value insights on fleet operations, pricing strategies, consumer behaviors, and market contractions.
+## 💼 Highlights
+- **Data integrity:** successfully audited millions of rows and removed 942,199 app-based rideshare records (414,107 in 2019, 528,092 in 2020) that had leaked into the green taxi tables and would have distorted every metric.
+- **Best-paying hours:** trips starting at **5-6 AM** had the highest average total fare in every year (about $21 in 2018-2020).
+- **Traffic bottleneck:** the slowest common route was **Red Hook to Downtown Brooklyn** (Zone 52 to 65) at 7.17 MPH over 6,630 trips.
+- **Market decline:** traditional green taxi trips fell **89.7%,** from 11.74M (2017) to 1.21M (2020).
 
-## 💼 Key Business Impact Delivered:
-- **Data Integrity Architecture:** Successfully audited millions of raw rows and engineered automated isolation pipelines to extract and purge 942,199 corrupted, app-based rideshare records, preserving calculation accuracy.
-- **Operational Optimization:** Identified a critical high-yield driver window (5:00 AM – 6:00 AM) that maximizes revenue per hour by capturing early commutes before daytime traffic peak.
-- **Geospatial & Velocity Intelligence:** Mapped the fleet's primary geographic stronghold (Upper Manhattan / Harlem) and profiled traffic bottlenecks mathematically, exposing a ~7.2 MPH gridlock corridor in Downtown Brooklyn.
-- **Macro Market Metrics:** Quantified a historic 89.7% structural market contraction over a 36-month period, mapping the combined impact of rideshare competition and pandemic lockdowns.
+## 🛠️ Tech Stack
+- **Database Engine:** Microsoft SQL Server (SSMS)
+- **Advanced SQL Core:** CTEs, Window Functions (DENSE_RANK, PERCENTILE_CONT), Conditional Aggregations, Joins and UNION ALL.
 
-## 🛠️ Tech Stack & Skills Demonstrated
-- **Database Engine:** Microsoft SQL Server / SQL Server Management Studio (SSMS)
-- **Advanced SQL Core:** Common Table Expressions (CTEs), Window Functions (DENSE_RANK(), PERCENTILE_CONT()), Conditional Aggregations, Relational Joins/Unions, Metadata Caching.
-- **Analytical Frameworks:** Data Auditing, Fraud/Anomaly Detection, Dynamic Velocity Profiling, Geospatial Staging, Trend Tracking.
+  ## Business Questions Answered
+  |        **Theme**        |                                                                                    **Questions**                                                                                    |
+|:-----------------------:|:-----------------------------------------------------------------:|
+| **Pricing and revenue** | Which hour has the highest average fare? Do short trips <br>get higher tip percentages? How do cash and card revenue compare?                                                       |
+| **Operations**          | How many zero-passenger trips still charged a fare? Do larger<br>groups travel further or pay more? How far did trip volume and <br>revenue fall between April 2019 and April 2020? |
+| **Geography**           | Which pickup zones are busiest? Which routes have the lowest average speed?                                                                                                         |
+| **Macro trends**        | How did trip volume change year over year after cleaning? Are the <br>longest trips more likely to use standard or negotiated rates?                                                |
+  
 
 ## 📂 Repository Structure
 ```text
