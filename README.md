@@ -39,7 +39,7 @@ FROM dbo.[2019_taxi_trips]
 WHERE VendorID IS NOT NULL; -- Excludes the 414,107 incomplete rideshare entries
 ```
 ## Phase 2: Key Analytical findings
-| # | **Finding**                          | **Result**                                                                                                               |
+|   | **Finding**                          | **Result**                                                                                                               |
 |:-:|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
 | 1 | **Highest-value hours**              | 5-6 AM ranked top 2 in every year. Average fare in 2019: $21.80 at 6 AM, $20.33 at 5 AM.                                 |
 | 2 | **Cash vs card**                     | Cash trips averaged slightly more than card trips every year (2017: $14.33 vs $14.01).                                   |
