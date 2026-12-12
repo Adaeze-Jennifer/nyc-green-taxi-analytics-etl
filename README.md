@@ -35,12 +35,11 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 ```
 
 ## Phase 1: Data audit and cleaning
-The audit found that 414,107 rows (2019) and 528,092 rows (2020) had NULLs across ```VendorID```, ```passenger_count```, ```RatecodeID``` and ```payment_type```.
+The audit found that **414,107 rows (2019)** and **528,092 rows (2020)** had NULLs across ```VendorID```, ```passenger_count```, ```RatecodeID``` and ```payment_type```.
 
-### Root Cause Analysis
-Research into NYC TLC regulatory updates revealed that around 2019, the city began integrating raw app-based rideshare data (High-Volume For-Hire Vehicles, like Uber/Lyft) into green taxi schemas. Because these platforms do not use traditional in-cab hardware, traditional telemetry data columns defaulted to NULL.
+**Likely cause:** around 2019, app-based high-volume for-hire records (Uber/Lyft-style trips) appeared in the green taxi schema. They have no in-cab meter data, so the telemetry columns are empty.
 
-**The Analytics Strategy:** Attempting to fill these entries with default values (like assuming 1 passenger via ISNULL) would artificially inflate traditional taxi volume by nearly 1 million rides, ruining core metrics. Instead, a defensive isolation pipeline was engineered to purge these records and isolate traditional green taxi behaviors.
+**Decision:** filling the gaps (for example, assuming 1 passenger) would have added nearly 1 million rides that are not traditional taxi trips. Instead, I separated them out:
 
 ```
 --Pipeline Segregation: Isolating traditional taxi telemetry from rideshare data
@@ -49,126 +48,91 @@ INTO dbo.2019_Taxi_Trips_Cleaned
 FROM dbo.[2019_taxi_trips]
 WHERE VendorID IS NOT NULL; -- Excludes the 414,107 incomplete rideshare entries
 ```
+## Phase 2: Key Analytical findings
+| # | **Finding**                          | **Result**                                                                                                               |
+|:-:|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
+| 1 | **Highest-value hours**              | 5-6 AM ranked top 2 in every year. Average fare in 2019: $21.80 at 6 AM, $20.33 at 5 AM.                                 |
+| 2 | **Cash vs card**                     | Cash trips averaged slightly more than card trips every year (2017: $14.33 vs $14.01).                                   |
+| 3 | **Zero-passenger trips with a fare** | Rose from 1,754 (2017) to 12,278 (2018), worth $189,969.83 in 2018.                                                      |
+| 4 | **Congestion**                       | Worst corridor: Zone 52 to 65 at 7.17 MPH. Several short Downtown Brooklyn routes sit near 7.5 MPH.                      |
+| 5 | **Market contraction**               | 11.74M, 8.81M, 5.63M and 1.21M trips from 2017 to 2020, a drop of 89.7%. April 2020 volume <br>fell 95.2% on April 2019. |
 
-## 📈 Phase 2: Core Analytical Solutions & Insights
-*Note: To maintain readability, the top executive highlights are detailed below. The complete, production-ready source code solving all 10 business analytical inquires can be reviewed directly in the [SQL_Queries/03_business_logic.sql](SQL_Queries/03_business_logic.sql) file.*
+<details>
+  <summary><strong>See the detail behind findings 1-5</strong></summary>
+  <br>
 
-### The 10 Core Analytical Inquiries Solved:
- **A. PRICING AND REVENUE ANALYTICS**
-1. **The High-value Time Window:** Which hour of the day across all four years, yields the highest average total fare per trip?
-2. **The Tip-to-Fare Ratio:** Do Passengers tip a higher percentage of the fare on short trips versus long trips?
-3.  **The Cash vs. Credit Card Premium:** What is the average total revenue difference between credit card payments and cash paymemts?
-  
-**B. OPERATIONAL EFFICIENCY & DEMOGRAPHICS**
-
-4. **The "Ghost Trip" Anomaly:** How many trips recorded a passenger count of 0 but still generated a positive fare amount? What is the total revenue sitting in these anomalies?
-5. **Multi-Efficiency:** Do trips with higher passenger counts (e.g. 3+ people) result in longer distance and higher fares, or are they mostly short group trips?
-6.  **The Pandemic Volume Collapse:** What was the percentage drop in total trip volume and total revenue April 2019 and April 2020?
-  
-**C. GEOSPATIAL AND ROUTING INSIGHTS**
-
-7. **High-Demand Hotspots:** What are the Top 5 busiest Pickup Locations (PULocationID) across the entire dataset and what is the average   distance travelled from them?
-8. **The Congestion Trap**  Which common pickup-to-drop-off routes have the lowest calculated speed (Distance/Duration), indicating heavy traffic congestion?
- 
-**D. MACRO TRENDS (MULTI-YEAR UNION ANALYTICS)**
-
-9. **Yearly Market Share Shift:** How did the total market share of traditional green taxi trips change year-over-year from 2017 to 2020 after we filtered out of the app-based missing data?
-10. **The Long-Distance Dropoff Rejection** Are long distance drop-off trips (defined as the top 10% of distances) more likely to be charged standard rates or negotiated flat rates (RatecodeID)?
----
-## Key Analytical Findings & Executive Highlights
-### 1. The High-Value Shift Window (Question 1)
+### 1. High-value Hours
 **Objective:** Find the top 3 most profitable hours of the day per year based on average ticket size.
+Hours were ranked per year with ```DENSE_RANK() OVER (PARTITION BY Data_Year ORDER BY Avg_Total_Amount DESC)```.
 
-**Technical Approach:** Extracted timestamps using DATEPART, computed averages across years using a nested UNION ALL structure, and ranked output via DENSE_RANK() OVER (PARTITION BY...).
-```
--- Sliced snippet of the ranking layer
-RankedHours AS (
-    SELECT Data_Year, Pickup_Hour, Total_Trips, Avg_Total_Amount,
-           DENSE_RANK() OVER (PARTITION BY Data_Year ORDER BY Avg_Total_Amount DESC) AS Profit_Rank
-    FROM HourlyMetrics
-)
-SELECT * FROM RankedHours WHERE Profit_Rank <= 3;
-```
-| Data_Year | Profit_Rank | Pickup_Hour | Total_Trips | Avg_Total_Amount |
-|-----------|-------------|-------------|-------------|------------------|
-| 2017      | 1           | 5           | 111909      | 17.41            |
-| 2017      | 2           | 6           | 159484      | 16.94            |
-| 2017      | 3           | 4           | 165959      | 15.52            |
-| 2018      | 1           | 6           | 135943      | 21.06            |
-| 2018      | 2           | 5           | 80927       | 20.19            |
-| 2018      | 3           | 7           | 270726      | 18.37            |
-| 2019      | 1           | 6           | 84599       | 21.80            |
-| 2019      | 2           | 5           | 45210       | 20.33            |
-| 2019      | 3           | 7           | 173036      | 18.28            |
-| 2020      | 1           | 5           | 8786        | 21.17            |
-| 2020      | 2           | 6           | 19285       | 20.98            |
-| 2020      | 3           | 4           | 8968        | 17.06            |
+| **#** | **Year** | **Rank 1 (hour, avg fare)** |  **Rank 2**  |  **Rank 3**  |
+|:-----:|:--------:|:---------------------------:|:------------:|:------------:|
+| 1     | 2017     | 5 AM, $17.41                | 6 AM, $16.94 | 4 AM, $15.52 |
+| 2     | 2018     | 6 AM, $21.06                | 5 AM, $20.19 | 7 AM, $18.37 |
+| 3     | 2019     | 6 AM, $21.80                | 5 AM, $20.33 | 7 AM, $18.28 |
+| 4     | 2020     | 5 AM, $21.17                | 6 AM, $20.98 | 4 AM, $17.06 |
 
-**Insight:** **5:00 AM and 6:00 AM** consistently ranked as the most profitable hours per trip across all four years, capturing high-fare long-distance airport runs and early worker commutes before morning gridlock sets in.
+**Insight:** ``5:00 AM and 6:00 AM consistently ranked as the most profitable hours per trip across all four years, capturing high-fare long-distance airport runs and early worker commutes before morning gridlock sets in```.
 
-### 2. The Cash vs. Credit Card Premium (Question 3)
+### 2. Cash vs card
 **Objective:** Profile total revenue generation across distinct consumer payment categories.
 
-| Data_Year | Payment_Method | Total_Trips | Avg_Fare | Avg_Tip | Avg_Total_Revenue |
-|-----------|----------------|-------------|----------|---------|-------------------|
-| 2017      | Cash           | 253696      | 11.78    | 1.20    | 14.33             |
-| 2017      | Credit Card    | 348539      | 11.48    | 1.18    | 14.01             |
-| 2018      | Cash           | 137632      | 11.92    | 1.14    | 14.42             |
-| 2018      | Credit Card    | 192200      | 11.54    | 1.11    | 14.01             |
-| 2019      | Cash           | 72347       | 12.16    | 1.20    | 15.01             |
-| 2019      | Credit Card    | 104978      | 11.71    | 1.16    | 14.51             |
-| 2020      | Cash           | 12183       | 12.69    | 1.18    | 15.57             |
-| 2020      | Credit Card    | 18143       | 11.98    | 1.16    | 14.82             |
+| Year |    Method   |  Trips  | Avg fare | Avg tip | Avg total |
+|:----:|:-----------:|:-------:|:--------:|:-------:|:---------:|
+| 2017 | Cash        | 253,696 | $11.78   | $1.20   | $14.33    |
+| 2017 | Credit card | 348,539 | $11.48   | $1.18   | $14.01    |
+| 2019 | Cash        | 72,347  | $12.16   | $1.20   | $15.01    |
+| 2019 | Credit card | 104,978 | $11.71   | $1.16   | $14.51    |
 
-**Insight:** Contrary to industry assumptions, **Cash transactions consistently generated a higher average total amount than Credit Cards** across all periods (e.g., 2017: **$14.33** cash average vs. **$14.01** credit card average). This indicates a strong consumer preference for cash on longer, high-value routes.
+The same pattern holds in 2018 and 2020.
+**Insight:** ```Contrary to industry assumptions, cash transactions consistently generated a higher average total amount than credit cards across all periods (e.g., 2017: $14.33 cash average vs. $14.01 credit card average). This indicates a strong consumer preference for cash on longer, high-value routes```.
 
-### 3. "Ghost Trip" Anomaly Detection (Question 4)
-Objective: Audit and catch system hardware faults (trips with 0 passengers that billed a positive fare).
+### 3. Zero-passenger trips
+**Objective:** Audit and catch system hardware faults (trips with 0 passengers that billed a positive fare).
 
-| Data_Year | Ghost_Trip_Count | Total_Ghost_Base_Fare | Total_Ghost_Revenue_Collected |
-|-----------|------------------|-----------------------|-------------------------------|
-| 2017      | 1754             | 33164.33              | 35529.09                      |
-| 2018      | 12278            | 159740.74             | 189969.83                     |
-| 2019      | 11627            | 148705.80             | 177698.56                     |
-| 2020      | 3166             | 37694.58              | 44052.83                      |
+| **Year** | **Trips** | **Base fare** | **Revenue collected** |
+|:--------:|:---------:|:-------------:|:---------------------:|
+| 2017     | 1,754     | $33,164.33    | $35,529.09            |
+| 2018     | 12,278    | $159,740.74   | $189,969.83           |
+| 2019     | 11,627    | $148,705.80   | $177,698.56           |
+| 2020     | 3,166     | $37,694.58    | $44,052.83            |
 
-**Insight:** Uncovered a massive system hardware or logging software bug in 2018, where zero-passenger trips exploded from **1,754** (2017) to **12,278** (2018), capturing **$189,969.83** in unverified revenue.
+**Insight:** ```Uncovered a massive system hardware or logging software bug in 2018, where zero-passenger trips exploded from 1,754 (2017) to 12,278 (2018), capturing $189,969.83 in unverified revenue```.
 
-### 4. Congestion Trap & Velocity Profiling (Question 8)
+### 4. Congestion
 **Objective:** Profile trip durations and trip distances to map heavy traffic bottlenecks.
-
-**Technical Solution:** Managed SQL Server integer division limitations by using a * 1.0 decimal multiplier, and isolated true gridlock using a HAVING clause filter for realistic trip durations.
+Speed was computed as distance divided by duration. A * 1.0 multiplier avoids SQL Server integer division, and a HAVING filter removes unrealistic durations.
 
 ```
--- Network velocity computation equation snippet
-CAST(AVG((trip_distance * 3600.0) / NULLIF(DATEDIFF(second, lpep_pickup_datetime, lpep_dropoff_datetime), 0)) AS DECIMAL(10, 2)) AS Avg_Speed_MPH
+CAST(AVG((trip_distance * 3600.0) /
+    NULLIF(DATEDIFF(second, lpep_pickup_datetime, lpep_dropoff_datetime), 0))
+    AS DECIMAL(10, 2)) AS Avg_Speed_MPH
 ```
-| PULocationID | DOLocationID | Total_Trips | Avg_Distance | Avg_Speed_MPH |
-|--------------|--------------|-------------|--------------|---------------|
-| 52           | 65           | 6630        | 1.05         | 7.17          |
-| 25           | 65           | 12691       | 0.97         | 7.51          |
-| 123          | 149          | 957         | 1.53         | 7.51          |
-| 178          | 165          | 639         | 1.29         | 7.52          |
-| 227          | 26           | 910         | 1.56         | 7.57          |
-| 65           | 33           | 19662       | 1.05         | 7.64          |
-| 165          | 178          | 568         | 1.54         | 7.64          |
-| 26           | 165          | 1544        | 2.83         | 7.64          |
-| 97           | 25           | 31483       | 1.01         | 7.67          |
-| 33           | 65           | 17268       | 0.99         | 7.80          |
+| **Pickup zone** | **Drop-off zone** | **Trips** | **Avg distance (mi)** | **Avg speed (MPH)** |
+|:---------------:|:-----------------:|:---------:|:---------------------:|:-------------------:|
+| 52              | 65                | 6,630     | 1.05                  | 7.17                |
+| 25              | 65                | 12,691    | 0.97                  | 7.51                |
+| 123             | 149               | 957       | 1.53                  | 7.51                |
+| 65              | 33                | 19,662    | 1.05                  | 7.64                |
+| 97              | 25                | 31,483    | 1.01                  | 7.67                |
 
-**Insight:** Isolated the worst transit corridor in Brooklyn: **Zone 52 to Zone 65** (Red Hook to Downtown Brooklyn), charting a crawling speed of **7.17 MPH** across **6,630 trips.**
+**Insight:** ```Isolated the worst transit corridor in Brooklyn: Zone 52 to Zone 65 (Red Hook to Downtown Brooklyn), charting a crawling speed of 7.17 MPH across 6,630 trips.```
 
-### 5. Macro Industry Contraction (Question 9)
+### 5. Yearly trips (after cleaning)
 **Objective:** Measure the multi-year macro trend of traditional green taxi volume over time.
 
-| Data_Year | Total_Annual_Trips |
-|-----------|--------------------|
-| 2017      | 11740640           |
-| 2018      | 8807240            |
-| 2019      | 5629584            |
-| 2020      | 1205954            |
+| **Year** |  **Trips** |
+|:--------:|:----------:|
+| 2017     | 11,740,640 |
+| 2018     | 8,807,240  |
+| 2019     | 5,629,584  |
+| 2020     | 1,205,954  |
 
-**Insight:** Charted a catastrophic **89.7%** drop in volume over 36 months, plunging from **11.74 Million trips** (2017) down to **1.21 Million trips** (2020). This highlights the combined structural pressure of rideshare expansion and pandemic shutdowns (with April 2020 experiencing a sharp 95.2% volume collapse).
+**Insight:** ```Charted a catastrophic 89.7% drop in volume over 36 months, plunging from 11.74 Million trips (2017) down to 1.21 Million trips (2020). This highlights the combined structural pressure of rideshare expansion and pandemic shutdowns (with April 2020 experiencing a sharp 95.2% volume collapse).
+
+</details>
+
+---
 
 ## 📈 Strategic Recommendations Developed
 **1. Target High-Yield Hubs:** Fleet distribution should be stationed near regional strongholds like East Harlem North (Zone 74), which logged 1.88M+ rides, focusing on high-frequency neighborhood trips.
