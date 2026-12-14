@@ -163,7 +163,7 @@ CAST(AVG((trip_distance * 3600.0) /
 ```
 
 ### 👤 Contact & Connections
-- _**Name:**_ _Adaeze Jennifer Onuigbo_
-- _**Role:**_ _Data Analyst / Business Intelligence Analyst_
+- _**Name:**_ `_Adaeze Jennifer Onuigbo_`
+- _**Role:**_` _Data Analyst / Business Intelligence Analyst_`
 - _**LinkedIn:**_ _[Link](https://www.linkedin.com/in/adaezeonuigbo)_
 - _**Portfolio / Website:**_ _[ Portfolio Link]_
