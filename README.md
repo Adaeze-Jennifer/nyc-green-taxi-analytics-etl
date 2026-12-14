@@ -162,8 +162,10 @@ CAST(AVG((trip_distance * 3600.0) /
 └── README.md                  # Comprehensive project portfolio documentation
 ```
 
-### 👤 Contact & Connections
-- _**Name:**_ `_Adaeze Jennifer Onuigbo_`
-- _**Role:**_` _Data Analyst / Business Intelligence Analyst_`
-- _**LinkedIn:**_ _[Link](https://www.linkedin.com/in/adaezeonuigbo)_
-- _**Portfolio / Website:**_ _[ Portfolio Link]_
+### 👤 Contact & Connection
+**Adaeze Jennifer Onuigbo** | Data Analyst & Business Intelligence Analyst
+= [LinkedIn](https://www.linkedin.com/in/adaezeonuigbo)_
+- [GitHub](https://github.com/Adaeze-Jennifer)
+- [Portfolio](In Progress)
+
+[Back to Top](#top)
