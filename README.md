@@ -166,7 +166,7 @@ CAST(AVG((trip_distance * 3600.0) /
 ```
 
 ## 📒Project Files 
-| File / Folder | Description |
+| File | Description |
 | :--- | :--- |
 | **[01_data_audit.sql](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/SQL_Queries/01_data_audit.sql)** | Multi-year data quality audit checking row counts and missing values across 2017–2020. |
 | **[02_table_cleaning.sql](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/SQL_Queries/02_table_cleaning.sql)** | Filters out null `VendorID`, `trip_type`, and invalid records to build cleaned annual tables. |
