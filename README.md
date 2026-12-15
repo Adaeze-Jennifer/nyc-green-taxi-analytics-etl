@@ -20,7 +20,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 | **Geography**           | Which pickup zones are busiest? Which routes have the lowest average speed?                                                                                                         |
 | **Macro trends**        | How did trip volume change year over year after cleaning? Are the <br>longest trips more likely to use standard or negotiated rates?                                                |                                                                                     |
 
-**Full queries:** [`SQL Queries`](sql_queries/03_business_logic.sql)
+**Full queries:** [`SQL Queries`](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/tree/main/SQL_Queries)
 
 ## 📚Dataset Description
 * **Source:** NYC Taxi and Limousine Commission (TLC) Green Taxi trip records. Add the download link here.
