@@ -22,7 +22,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 
 **Full queries:** [`SQL Queries`](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/tree/main/SQL_Queries)
 
-## 📚Dataset Description
+## 📚Dataset
 * **Source:** NYC Taxi and Limousine Commission (TLC) Green Taxi trip records. Add the download link here.
 * **Period:** 2017 to 2020, loaded into SQL Server as one table per year (for example, 2019_taxi_trips).
 * **Granularity:** one row per taxi trip. After cleaning, the four years hold about 27.4 million trips.
