@@ -51,7 +51,7 @@ INTO dbo.2019_Taxi_Trips_Cleaned
 FROM dbo.[2019_taxi_trips]
 WHERE VendorID IS NOT NULL; -- Excludes the 414,107 incomplete rideshare entries
 ```
-## Phase 2: 📈Key Analytical findings
+## Phase 2:📈 Key Analytical findings
 |   | **Finding**                          | **Result**                                                                                                               |
 |:-:|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
 | 1 | **Highest-value hours**              | 5-6 AM ranked top 2 in every year. Average fare in 2019: $21.80 at 6 AM, $20.33 at 5 AM.                                 |
@@ -145,12 +145,15 @@ CAST(AVG((trip_distance * 3600.0) /
 
 **4.Diversify revenue**. With street-hail volume down almost 90%, fleets could look at corporate courier contracts, medical transport or e-hail integration.
 
-## 📉 Limitations
+## ⚠️ Limitations
 > [!NOTE]
-> - Average fare per trip is not revenue per hour. Early-morning hours have fewer trips (for example, 8,786 trips at 5 AM in 2020), so the premium may not hold at scale.
-> - The cash premium was not compared against trip distance, so the cause is unknown.
-> - The 2018 rise in zero-passenger trips could be a meter or logging issue, but the data does not confirm the cause.
-> - The 89.7% decline covers traditional green taxi trips after removing the rideshare records. It reflects both pandemic lockdowns and competition, and the two effects were not separated.
+>  Average fare per trip is not revenue per hour. Early-morning hours have fewer trips (for example, 8,786 trips at 5 AM in 2020), so the premium may not hold at scale.
+> 
+> The cash premium was not compared against trip distance, so the cause is unknown.
+> 
+> The 2018 rise in zero-passenger trips could be a meter or logging issue, but the data does not confirm the cause.
+> 
+> The 89.7% decline covers traditional green taxi trips after removing the rideshare records. It reflects both pandemic lockdowns and competition, and the two effects were not separated.
 
 ## 📂 Repository Structure
 ```text
