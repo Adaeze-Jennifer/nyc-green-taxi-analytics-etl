@@ -11,7 +11,7 @@ An end-to-end SQL project on four years of NYC Green Taxi data, from auditing th
 - **Database Engine:** Microsoft SQL Server (SSMS)
 - **Advanced SQL Core:** CTEs, Window Functions ```(DENSE_RANK, PERCENTILE_CONT)```, Conditional Aggregations, Joins and ```UNION ALL```.
 
-## ❓Business Questions Answered
+## ❓Business Questions
 
 |        **Theme**        |                                                                                    **Questions**                                                                                    |
 |:-----------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
