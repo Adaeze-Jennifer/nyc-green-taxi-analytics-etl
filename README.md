@@ -159,21 +159,26 @@ CAST(AVG((trip_distance * 3600.0) /
 
 ## 📂 Repository Structure
 ```text
-├── DATA_DICTIONARY.md         # Detailed breakdown of business codes & metadata rules
+├── DATA_DICTIONARY.md           # Detailed breakdown of business codes & metadata rules
 ├── SQL_Queries/
-│   ├── 01_Data_Audit.sql      # Diagnostic scripts for missing parameter tracking
-│   ├── 02_Table_Cleaning.sql  # SELECT INTO segregation and isolation pipeline scripts
-│   └── 03_Business_Logic.sql  # 10 advanced business questions solved with analytic SQL
-└── README.md                  # Comprehensive project portfolio documentation
+│   ├── 01_Data_Audit.sql        # Diagnostic scripts for missing parameter tracking
+│   ├── 02_Table_Cleaning.sql    # SELECT INTO segregation and isolation pipeline scripts
+│   └── 03_Business_Logic.sql    # 10 advanced business questions solved with analytic SQL
+├── images/
+│   └── 04_nyc_taxi_summary.png  # SQL analysis summary page highlighting key findings
+└── README.md                    # Comprehensive project portfolio documentation
 ```
 
-## 📒Project Files 
+## 📒 Project Files
+
 | File | Description |
 | :--- | :--- |
-| **[01_data_audit.sql](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/SQL_Queries/01_data_audit.sql)** | Multi-year data quality audit checking row counts and missing values across 2017–2020. |
-| **[02_table_cleaning.sql](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/SQL_Queries/02_table_cleaning.sql)** | Filters out null `VendorID`, `trip_type`, and invalid records to build cleaned annual tables. |
-| **[03_business_logic.sql](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/SQL_Queries/03_business_logic.sql)** | Runs 10 analytical queries covering pricing, operations, geospatial routing, and macro trends. |
-| **[README.md](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/README.md)** | Executive summary, methodology, key findings, business implications, and recommendations. |
+| [**01_data_audit.sql**](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/SQL_Queries/01_data_audit.sql) | Multi-year data quality audit checking row counts and missing values across 2017–2020. |
+| [**02_table_cleaning.sql**](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/SQL_Queries/02_table_cleaning.sql) | Filters out null `VendorID`, `trip_type`, and invalid records to build cleaned annual tables. |
+| [**03_business_logic.sql**](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/SQL_Queries/03_business_logic.sql) | Runs 10 analytical queries covering pricing, operations, geospatial routing, and macro trends. |
+| [**images/**](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/tree/main/images) | Folder containing a SQL analysis summary page (`04`) highlighting key findings and business insights. |
+| [**DATA_DICTIONARY.md**](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/DATA_DICTIONARY.md) | Reference documentation explaining dataset fields, business codes, and metadata rules. |
+| [**README.md**](https://github.com/Adaeze-Jennifer/nyc-green-taxi-analytics-etl/blob/main/README.md) | Executive summary, methodology, key findings, business implications, and recommendations. |
 
 ### 👤 Contact & Connection
 > **Name** Adaeze Jennifer Onuigbo
