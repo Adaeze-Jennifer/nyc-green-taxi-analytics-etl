@@ -1,7 +1,7 @@
 # NYC Green Taxi Analytics: SQL Case Study (2017–2020)📊
 An end-to-end SQL project on four years of NYC Green Taxi data, from auditing the raw tables and isolating corrupted rideshare records to answering 10 business questions on pricing, operations, geography and market decline.
 
-![Summary](images/00_nyc_taxi_summary.png)
+![Summary](images/04_nyc_taxi_summary.png)
 
 ## 📌 Highlights
 - **Data integrity:** successfully audited millions of rows and removed 942,199 app-based rideshare records (414,107 in 2019, 528,092 in 2020) that had leaked into the green taxi tables and would have distorted every metric.
