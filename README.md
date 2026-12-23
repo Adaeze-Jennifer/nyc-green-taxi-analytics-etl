@@ -55,11 +55,11 @@ WHERE VendorID IS NOT NULL; -- Excludes the 414,107 incomplete rideshare entries
 ```
 ## Phase 2:📈 Key Analytical findings
 |   | **Finding**                          | **Result**                                                                                                               |
-|:-:|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------|
+|:-:|:-------------------------------------|:--------------------------------------------------------------------------------------------------------------------------|
 | 1 | **Highest-value hours**              | 5-6 AM ranked top 2 in every year. Average fare in 2019: $21.80 at 6 AM, $20.33 at 5 AM.                                 |
 | 2 | **Cash vs card**                     | Cash trips averaged slightly more than card trips every year (2017: $14.33 vs $14.01).                                   |
 | 3 | **Zero-passenger trips with a fare** | Rose from 1,754 (2017) to 12,278 (2018), worth $189,969.83 in 2018.                                                      |
-| 4 | **Congestion**                       | Worst corridor: Zone 52 to 65 at 7.17 MPH. Several short Downtown Brooklyn routes sit near 7.5 MPH.                      |
+| 4 | **Congestion**                       | Worst corridor: Zone 52 to 65 at 7.17 MPH. Several short Downtown Brooklyn routes sit near 7.5 MPH.                   |
 | 5 | **Market contraction**               | 11.74M, 8.81M, 5.63M and 1.21M trips from 2017 to 2020, a drop of 89.7%. April 2020 volume fell 95.2% on April 2019. |
 
 <details>
